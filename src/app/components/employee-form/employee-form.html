@@ -1,0 +1,91 @@
+<section class="mx-auto max-w-xl space-y-6">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">
+      {{ isEditMode() ? 'Edit Employee' : 'New Employee' }}
+    </h1>
+  </div>
+
+  @if (loading()) {
+    <div class="rounded-lg border border-border bg-surface p-6 text-sm text-slate-500">
+      Loading employee…
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5 rounded-lg border border-border bg-surface p-6">
+      <div class="space-y-1.5">
+        <label for="CIN" class="block text-sm font-medium text-slate-700">CIN <span class="text-danger">*</span></label>
+        <input id="CIN" type="number" formControlName="CIN"
+          class="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30" />
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="fullname_fr" class="block text-sm font-medium text-slate-700">Full name (FR) <span class="text-danger">*</span></label>
+        <input id="fullname_fr" type="text" formControlName="fullname_fr"
+          class="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30" />
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="fullname_ar" class="block text-sm font-medium text-slate-700">Full name (AR)</label>
+        <input id="fullname_ar" type="text" formControlName="fullname_ar"
+          class="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div class="space-y-1.5">
+          <label for="doe" class="block text-sm font-medium text-slate-700">Date of employment</label>
+          <input id="doe" type="date" formControlName="doe"
+            class="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30" />
+        </div>
+        <div class="space-y-1.5">
+          <label for="dob" class="block text-sm font-medium text-slate-700">Date of birth</label>
+          <input id="dob" type="date" formControlName="dob"
+            class="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div class="space-y-1.5">
+          <label for="grade_fr" class="block text-sm font-medium text-slate-700">Grade (FR)</label>
+          <input id="grade_fr" type="text" formControlName="grade_fr"
+            class="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30" />
+        </div>
+        <div class="space-y-1.5">
+          <label for="grade_ar" class="block text-sm font-medium text-slate-700">Grade (AR)</label>
+          <input id="grade_ar" type="text" formControlName="grade_ar"
+            class="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30" />
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="phon" class="block text-sm font-medium text-slate-700">Phone</label>
+        <input id="phon" type="number" formControlName="phon"
+          class="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div class="space-y-1.5">
+          <label for="office" class="block text-sm font-medium text-slate-700">Office</label>
+          <input id="office" type="text" formControlName="office"
+            class="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30" />
+        </div>
+        <div class="space-y-1.5">
+          <label for="service" class="block text-sm font-medium text-slate-700">Service</label>
+          <input id="service" type="text" formControlName="service"
+            class="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30" />
+        </div>
+      </div>
+
+      @if (form.invalid && form.touched) {
+        <p class="text-sm text-danger" role="alert">Please fill in all required fields.</p>
+      }
+
+      @if (error()) {
+        <p class="text-sm text-danger" role="alert">{{ error() }}</p>
+      }
+
+      <button type="submit" [disabled]="submitting()"
+        class="w-full cursor-pointer rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60">
+        {{ submitting() ? 'Saving…' : (isEditMode() ? 'Update employee' : 'Create employee') }}
+      </button>
+    </form>
+  }
+</section>

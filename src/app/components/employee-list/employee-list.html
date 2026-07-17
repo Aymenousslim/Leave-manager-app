@@ -1,0 +1,80 @@
+<section class="space-y-6">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">Employees</h1>
+    <p class="mt-1 text-sm text-slate-500">All employees registered in the system.</p>
+  </div>
+
+  @if (actionError()){
+    <div class="rounded-lg border border-danger/30 bg-danger/5 p-4 text-sm text-danger" role="alert">
+      {{ actionError() }}
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="rounded-lg border border-border bg-surface p-6 text-sm text-slate-500">
+      Loading employees…
+    </div>
+  } @else if (error()) {
+    <div class="rounded-lg border border-danger/30 bg-danger/5 p-4 text-sm text-danger" role="alert">
+      {{ error() }}
+    </div>
+  } @else if (employees().length === 0) {
+    <div class="rounded-lg border border-border bg-surface p-6 text-center text-sm text-slate-500">
+      No employees found.
+    </div>
+  } @else {
+    <div class="overflow-x-auto rounded-lg border border-border bg-surface">
+      <table class="w-full text-left text-sm">
+        <thead class="border-b border-border bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500">
+  <tr>
+    <th scope="col" class="px-4 py-3">ID</th>
+    <th scope="col" class="px-4 py-3">CIN</th>
+    <th scope="col" class="px-4 py-3">Full name (FR)</th>
+    <th scope="col" class="px-4 py-3">Grade</th>
+    <th scope="col" class="px-4 py-3">Actions</th>
+  </tr>
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold text-slate-900">Employees</h1>
+      <p class="mt-1 text-sm text-slate-500">All employees registered in the system.</p>
+    </div>
+    
+      routerLink="/employees/new"
+      class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-hover"
+  <a>
+      New Employee
+    </a>
+  </div>
+</thead>
+<tbody class="divide-y divide-border">
+  @for (emp of employees(); track emp.id) {
+    <tr class="hover:bg-slate-50">
+      <td class="px-4 py-3 text-slate-500">{{ emp.id }}</td>
+      <td class="px-4 py-3 font-medium text-slate-900">{{ emp.CIN }}</td>
+      <td class="px-4 py-3">{{ emp.fullname_fr }}</td>
+      <td class="px-4 py-3">{{ emp.grade_fr }}</td>
+      <td class="px-4 py-3">
+        <div class="flex items-center gap-3">
+        <a
+          [routerLink]="['/employees', emp.id, 'balance']"
+          class="text-sm font-medium text-primary hover:underline"
+        >
+          View Balance
+        </a>
+        <button
+        type="button"
+        (click)="deleteEmployee(emp.id)"
+        class = "cursor-pointer text-sm font-medium text-danger hover:underline">
+        
+        Delete
+        </button>
+        </div>
+      </td>
+    </tr>
+  }
+</tbody>
+</table>
+    </div>
+  }
+</section>
+

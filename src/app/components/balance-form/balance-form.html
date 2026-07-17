@@ -1,0 +1,47 @@
+<section class="mx-auto max-w-md space-y-6">
+  <div>
+    <h1 class="text-2xl font-semibold text-slate-900">Add Leave Balance</h1>
+    @if (employee()) {
+      <p class="mt-1 text-sm text-slate-500">For {{ employee()!.fullname_fr }}</p>
+    }
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5 rounded-lg border border-border bg-surface p-6">
+    <div class="space-y-1.5">
+      <label for="year" class="block text-sm font-medium text-slate-700">Year <span class="text-danger">*</span></label>
+      <input
+        id="year"
+        type="number"
+        formControlName="year"
+        class="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+      />
+    </div>
+
+    <div class="space-y-1.5">
+      <label for="remaining_days" class="block text-sm font-medium text-slate-700">
+        Remaining days <span class="text-danger">*</span>
+      </label>
+      <input
+        id="remaining_days"
+        type="number"
+        formControlName="remaining_days"
+        class="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-slate-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+      />
+      @if (form.get('remaining_days')?.errors?.['max']) {
+        <p class="text-sm text-danger">Cannot exceed 22 days.</p>
+      }
+    </div>
+
+    @if (error()) {
+      <p class="text-sm text-danger" role="alert">{{ error() }}</p>
+    }
+
+    <button
+      type="submit"
+      [disabled]="submitting()"
+      class="w-full cursor-pointer rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {{ submitting() ? 'Submitting…' : 'Create balance' }}
+    </button>
+  </form>
+</section>

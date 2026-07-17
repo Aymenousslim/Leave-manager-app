@@ -1,0 +1,49 @@
+<section class="space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-semibold text-slate-900">Leave Balance</h1>
+      @if (employee()) {
+        <p class="mt-1 text-sm text-slate-500">For {{ employee()!.fullname_fr }}</p>
+      }
+    </div>
+    <a
+      [routerLink]="['/employees', employeeId, 'balance', 'new']"
+      class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-hover"
+    >
+      Add Balance
+    </a>
+  </div>
+
+  @if (loading()) {
+    <div class="rounded-lg border border-border bg-surface p-6 text-sm text-slate-500">
+      Loading balances…
+    </div>
+  } @else if (error()) {
+    <div class="rounded-lg border border-danger/30 bg-danger/5 p-4 text-sm text-danger" role="alert">
+      {{ error() }}
+    </div>
+  } @else if (balances().length === 0) {
+    <div class="rounded-lg border border-border bg-surface p-6 text-center text-sm text-slate-500">
+      No leave balance records yet.
+    </div>
+  } @else {
+    <div class="overflow-x-auto rounded-lg border border-border bg-surface">
+      <table class="w-full text-left text-sm">
+        <thead class="border-b border-border bg-slate-50 text-xs font-medium uppercase tracking-wide text-slate-500">
+          <tr>
+            <th scope="col" class="px-4 py-3">Year</th>
+            <th scope="col" class="px-4 py-3">Remaining days</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          @for (bal of balances(); track bal.id) {
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-3 font-medium text-slate-900">{{ bal.year | slice:0:4 }}</td>
+              <td class="px-4 py-3">{{ bal.remaining_days }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
